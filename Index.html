@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvianUnity Tours & Treks | Complete Bhutan Travel Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ====== UPDATED COLOR PALETTE ====== */
+        :root {
+            /* Primary Colors - Inspired by Bhutanese landscapes */
+            --primary: #1a5d57;      /* Deep Bhutanese green */
+            --primary-dark: #0d4a44; /* Darker green for depth */
+            --primary-light: #2a9d8f; /* Lighter green for accents */
+            
+            /* Secondary Colors - Inspired by traditional textiles & prayer flags */
+            --secondary: #d4af37;    /* Warm gold/ochre */
+            --secondary-light: #e6c158; /* Lighter gold */
+            --secondary-dark: #b8941f; /* Darker gold */
+            
+            /* Accent Colors - Earthy tones */
+            --accent: #8b4513;       /* Rich brown */
+            --accent-light: #a0522d; /* Lighter brown */
+            
+            /* Neutral Colors */
+            --dark: #2c3e50;         /* Charcoal for text */
+            --gray: #7f8c8d;         /* Medium gray */
+            --gray-light: #ecf0f1;   /* Light background */
+            --white: #ffffff;        /* Pure white */
+            
+            /* Semantic Colors */
+            --success: #27ae60;      /* Green for success */
+            --warning: #f39c12;      /* Orange for warnings */
+            --error: #e74c3c;        /* Red for errors */
+            
+            /* UI Colors */
+            --border: #d5dbdb;       /* Subtle borders */
+            --shadow: 0 4px 12px rgba(44, 62, 80, 0.08);
+            --shadow-hover: 0 8px 20px rgba(44, 62, 80, 0.12);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            --gradient-hero: linear-gradient(rgba(26, 93, 87, 0.85), rgba(26, 93, 87, 0.9));
+            
+            /* Transitions */
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ====== BASE STYLES ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            color: var(--white);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 400;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-center h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* ====== BUTTON STYLES ====== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* ====== HEADER & NAVIGATION ====== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 18px 0;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(213, 219, 219, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header.scrolled {
+            padding: 12px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--primary);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .logo span {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-link {
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--gradient-hero), 
+                        url('https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0.95;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        /* ====== TOUR THEMES SECTION ====== */
+        .themes {
+            background-color: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.7;
+        }
+
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .theme-card {
+            background: var(--white);
+            padding: 35px 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-secondary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .theme-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .theme-icon {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .theme-card:hover .theme-icon {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .theme-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .theme-text {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ====== WHY CHOOSE US SECTION ====== */
+        .why-us {
+            background-color: var(--gray-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .service-list {
+            margin-top: 20px;
+        }
+
+        .service-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .service-list i {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            min-width: 18px;
+        }
+
+        /* ====== DESTINATIONS SECTION ====== */
+        .destinations {
+            background-color: var(--white);
+        }
+
+        .destinations-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 50px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background-color: var(--white);
+            border: 2px solid var(--border);
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .destination-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .destination-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .destination-card:hover .destination-img img {
+            transform: scale(1.1);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: var(--white);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .destination-card:hover .destination-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .destination-content {
+            padding: 25px;
+        }
+
+        .destination-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        .destination-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .destination-location i {
+            font-size: 1rem;
+        }
+
+        .destination-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* ====== PACKAGES SECTION ====== */
+        .packages {
+            background-color: var(--gray-light);
+        }
+
+        .packages-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .view-all {
+            color: var(--primary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            color: var(--secondary);
+            gap: 12px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-secondary);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .package-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .package-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .package-card:hover .package-img img {
+            transform: scale(1.1);
+        }
+
+        .package-duration {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .package-content {
+            padding: 30px;
+        }
+
+        .package-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .package-themes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .package-theme {
+            background: var(--gray-light);
+            color: var(--primary);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .package-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .package-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .package-price {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 300;
+        }
+
+        .package-price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        /* ====== CONTACT SECTION ====== */
+        .contact {
+            background: var(--gradient-primary);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .contact .section-header {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact h2, .contact .section-subtitle {
+            color: var(--white);
+        }
+
+        .contact h2::after {
+            background: var(--gradient-secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            color: var(--secondary-light);
+            font-size: 1.3rem;
+            margin-top: 3px;
+            min-width: 24px;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-form h3 {
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 93, 87, 0.1);
+        }
+
+        .form-textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 70px 0 30px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--white);
+            font-weight: 300;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-light);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .footer-contact i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+            min-width: 24px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* ====== ANIMATIONS ====== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ====== RESPONSIVE DESIGN ====== */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            .hero-title { font-size: 2.8rem; }
+            
+            .nav-menu, .header .btn {
+                display: none;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 60px 0; }
+            h1 { font-size: 2.3rem; }
+            h2 { font-size: 1.8rem; }
+            .hero-title { font-size: 2.3rem; }
+            
+            .themes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .destinations-grid,
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .packages-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container { padding: 0 15px; }
+            h1 { font-size: 2rem; }
+            .hero-title { font-size: 2rem; }
+            
+            .themes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .destinations-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .tab-btn {
+                white-space: nowrap;
+            }
+        }
+
+        /* ====== MOBILE MENU ====== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100%;
+            background: var(--white);
+            z-index: 1001;
+            transition: var(--transition);
+            box-shadow: -5px 0 25px rgba(44, 62, 80, 0.15);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu-close {
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-nav {
+            flex: 1;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--dark);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+
+        .mobile-menu-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .mobile-contact {
+            margin-bottom: 20px;
+        }
+
+        .mobile-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .mobile-contact-item i {
+            color: var(--primary);
+            width: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-mountain logo-icon"></i>
+                <span>Druk <span>Ojang</span></span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#themes" class="nav-link">Tour Themes</a>
+                <a href="#why-us" class="nav-link">Services</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="#packages" class="nav-link">Packages</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            
+            <a href="#contact" class="btn btn-primary">
+                <i class="fas fa-calendar-alt"></i> Book Now
+            </a>
+            
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="fas fa-mountain logo-icon"></i>
+                <span>Druk <span>Ojang</span></span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav">
+            <a href="#home" class="mobile-nav-link">Home</a>
+            <a href="#themes" class="mobile-nav-link">Tour Themes</a>
+            <a href="#why-us" class="mobile-nav-link">Services</a>
+            <a href="#destinations" class="mobile-nav-link">Destinations</a>
+            <a href="#packages" class="mobile-nav-link">Packages</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+        </nav>
+        
+        <div class="mobile-menu-footer">
+            <div class="mobile-contact">
+                <div class="mobile-contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+975-77695908</span>
+                </div>
+                <div class="mobile-contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@drukojang.com</span>
+                </div>
+            </div>
+            <a href="#contact" class="btn btn-primary btn-block">
+                <i class="fas fa-calendar-alt"></i> Book Now
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Complete Bhutan Travel Experiences</h1>
+                <p class="hero-subtitle">From cultural immersion and Himalayan trekking to wildlife photography and spiritual journeys - Druk Ojang offers comprehensive travel services across all of Bhutan's stunning destinations with complete transportation and flight booking solutions.</p>
+                
+                <div class="hero-btns">
+                    <a href="#packages" class="btn btn-secondary">
+                        <i class="fas fa-compass"></i> Explore Tours
+                    </a>
+                    <a href="#contact" class="btn btn-outline" style="color: white; border-color: white;">
+                        <i class="fas fa-headset"></i> Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Themes Section -->
+    <section class="themes" id="themes">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Specialized Tour Themes</h2>
+                <p class="section-subtitle">Choose from our diverse range of specialized tours designed for every type of traveler and interest.</p>
+            </div>
+            
+            <div class="themes-grid">
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 class="theme-title">Cultural Tours</h3>
+                    <p class="theme-text">Immerse in Bhutan's rich heritage, visit ancient monasteries, attend vibrant festivals, and experience traditional arts and crafts.</p>
+                </div>
+                
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-hiking"></i>
+                    </div>
+                    <h3 class="theme-title">Hiking & Trekking</h3>
+                    <p class="theme-text">Explore Himalayan trails, from gentle day hikes to challenging multi-day treks through pristine landscapes and remote villages.</p>
+                </div>
+                
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="theme-title">Photography Tours</h3>
+                    <p class="theme-text">Capture Bhutan's stunning landscapes, vibrant culture, and unique architecture with expert photographic guidance.</p>
+                </div>
+                
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="theme-title">Nature & Wildlife</h3>
+                    <p class="theme-text">Discover Bhutan's rich biodiversity in national parks, from birdwatching to spotting rare Himalayan animals in their natural habitat.</p>
+                </div>
+                
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-dove"></i>
+                    </div>
+                    <h3 class="theme-title">Birding Tours</h3>
+                    <p class="theme-text">Specialized tours for bird enthusiasts to spot over 700 species including rare and endemic birds with expert ornithologists.</p>
+                </div>
+                
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="theme-title">Historical Journeys</h3>
+                    <p class="theme-text">Trace Bhutan's fascinating history through ancient fortresses, temples, museums, and historical sites with knowledgeable guides.</p>
+                </div>
+                
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="theme-title">Wellness Retreats</h3>
+                    <p class="theme-text">Combine travel with meditation, yoga, traditional Bhutanese healing practices, and mindfulness in serene natural settings.</p>
+                </div>
+                
+                <div class="theme-card">
+                    <div class="theme-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="theme-title">Culinary Tours</h3>
+                    <p class="theme-text">Experience authentic Bhutanese cuisine through cooking classes, market visits, and traditional meals with local families.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Services Section -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Complete Travel Services</h2>
+                <p class="section-subtitle">We provide end-to-end travel solutions to make your Bhutan journey seamless, comfortable, and memorable.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 class="service-title">Transportation Services</h3>
+                    <p>Comfortable and reliable transportation solutions for all your travel needs within Bhutan, with experienced local drivers and well-maintained vehicles.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Airport transfers and pickups</li>
+                        <li><i class="fas fa-check"></i> Private vehicle hire with driver</li>
+                        <li><i class="fas fa-check"></i> Luxury SUVs and comfortable minivans</li>
+                        <li><i class="fas fa-check"></i> Experienced, English-speaking drivers</li>
+                        <li><i class="fas fa-check"></i> All fuel, insurance, and maintenance included</li>
+                        <li><i class="fas fa-check"></i> Flexible itineraries and schedules</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="service-title">Flight Bookings</h3>
+                    <p>Complete flight booking services for domestic and international travel to Bhutan, with expert assistance for visas and travel documentation.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> Drukair & Bhutan Airlines bookings</li>
+                        <li><i class="fas fa-check"></i> International flight arrangements</li>
+                        <li><i class="fas fa-check"></i> Visa assistance and processing</li>
+                        <li><i class="fas fa-check"></i> Airport meet and greet service</li>
+                        <li><i class="fas fa-check"></i> Flight change and cancellation support</li>
+                        <li><i class="fas fa-check"></i> Travel insurance recommendations</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3 class="service-title">Accommodation & Guides</h3>
+                    <p>Premium accommodation and expert guiding services throughout your journey, with 24/7 support and personalized attention.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check"></i> 3-5 star hotel bookings</li>
+                        <li><i class="fas fa-check"></i> Traditional farmstay experiences</li>
+                        <li><i class="fas fa-check"></i> Licensed English-speaking guides</li>
+                        <li><i class="fas fa-check"></i> Specialized theme guides</li>
+                        <li><i class="fas fa-check"></i> 24/7 support during your trip</li>
+                        <li><i class="fas fa-check"></i> Customized itineraries and activities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Discover All of Bhutan</h2>
+                <p class="section-subtitle">Explore Bhutan's diverse regions, from western valleys to eastern wilderness areas and southern subtropical zones.</p>
+            </div>
+            
+            <div class="destinations-tabs">
+                <button class="tab-btn active" data-region="all">All Regions</button>
+                <button class="tab-btn" data-region="west">Western Bhutan</button>
+                <button class="tab-btn" data-region="central">Central Bhutan</button>
+                <button class="tab-btn" data-region="east">Eastern Bhutan</button>
+                <button class="tab-btn" data-region="south">Southern Bhutan</button>
+            </div>
+            
+            <div class="destinations-grid" id="destinationsGrid">
+                <!-- Destinations will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <div class="container">
+            <div class="packages-header">
+                <div>
+                    <h2>Comprehensive Tour Packages</h2>
+                    <p class="section-subtitle">Tailored packages combining multiple themes for a complete Bhutan experience with all services included.</p>
+                </div>
+                <a href="#contact" class="view-all">
+                    Customize Your Tour <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-badge">Most Popular</div>
+                    <div class="package-img">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Complete Bhutan Experience">
+                        <div class="package-duration">
+                            <i class="far fa-calendar-alt"></i> 14 Days / 13 Nights
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3 class="package-title">Complete Bhutan Experience</h3>
+                        <div class="package-themes">
+                            <span class="package-theme">Culture</span>
+                            <span class="package-theme">Hiking</span>
+                            <span class="package-theme">Photography</span>
+                            <span class="package-theme">History</span>
+                        </div>
+                        <p class="package-desc">Comprehensive 14-day tour covering all major regions and themes. Includes Tiger's Nest, Punakha Dzong, Bumthang temples, Phobjikha Valley, and cultural immersion experiences.</p>
+                        <div class="package-meta">
+                            <div class="package-price">$4,850 <span>/ person</span></div>
+                            <a href="#contact" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="package-card">
+                    <div class="package-badge">Adventure</div>
+                    <div class="package-img">
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Himalayan Trekking Adventure">
+                        <div class="package-duration">
+                            <i class="far fa-calendar-alt"></i> 12 Days / 11 Nights
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3 class="package-title">Himalayan Trekking Adventure</h3>
+                        <div class="package-themes">
+                            <span class="package-theme">Trekking</span>
+                            <span class="package-theme">Nature</span>
+                            <span class="package-theme">Photography</span>
+                            <span class="package-theme">Camping</span>
+                        </div>
+                        <p class="package-desc">12-day trekking expedition including Druk Path Trek, remote village visits, and high-altitude lakes. All camping equipment, guides, and support staff provided.</p>
+                        <div class="package-meta">
+                            <div class="package-price">$3,950 <span>/ person</span></div>
+                            <a href="#contact" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="package-card">
+                    <div class="package-badge">Specialized</div>
+                    <div class="package-img">
+                        <img src="https://images.unsplash.com/photo-1581456499906-4e8e2e1a8fd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bhutan Birding & Wildlife">
+                        <div class="package-duration">
+                            <i class="far fa-calendar-alt"></i> 10 Days / 9 Nights
+                        </div>
+                    </div>
+                    <div class="package-content">
+                        <h3 class="package-title">Bhutan Birding & Wildlife</h3>
+                        <div class="package-themes">
+                            <span class="package-theme">Birding</span>
+                            <span class="package-theme">Wildlife</span>
+                            <span class="package-theme">Nature</span>
+                            <span class="package-theme">Photography</span>
+                        </div>
+                        <p class="package-desc">10-day specialized tour with expert birding guide. Focus on spotting rare species including Black-necked Cranes, Satyr Tragopan, and Ward's Trogon in prime habitats.</p>
+                        <div class="package-meta">
+                            <div class="package-price">$3,650 <span>/ person</span></div>
+                            <a href="#contact" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Plan Your Bhutan Journey</h2>
+                <p class="section-subtitle">Tell us about your travel interests and we'll create a custom itinerary with complete services including flights, transport, and accommodation.</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Complete Travel Services</h3>
+                    <p>We handle everything from flight bookings and visa processing to transportation, accommodation, and specialized guiding. Contact us for a comprehensive travel package tailored to your interests.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>Thimphu, Bhutan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+975-77695908 (General Inquiries)</p>
+                                <p>+975-12345678 (Flight Bookings)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@drukojang.com</p>
+                                <p>bookings@drukojang.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Monday - Saturday: 8:00 AM - 8:00 PM</p>
+                                <p>Sunday: 10:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Request a Custom Quote</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Full Name *</label>
+                            <input type="text" class="form-input" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" class="form-input" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number *</label>
+                            <input type="tel" class="form-input" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="travelers">Number of Travelers</label>
+                            <select class="form-select" id="travelers">
+                                <option value="1">1 Traveler</option>
+                                <option value="2">2 Travelers</option>
+                                <option value="3-4">3-4 Travelers</option>
+                                <option value="5-8">5-8 Travelers</option>
+                                <option value="9+">9+ Travelers (Group)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="services">Services Required</label>
+                            <select class="form-select" id="services">
+                                <option value="full-package">Full Package (Flights + Transport + Hotel + Guide)</option>
+                                <option value="transport-only">Transport Only</option>
+                                <option value="flight-booking">Flight Booking Assistance</option>
+                                <option value="guide-only">Guide Services Only</option>
+                                <option value="custom">Custom Combination</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="message">Your Travel Interests & Questions</label>
+                            <textarea class="form-textarea" id="message" placeholder="Tell us about your preferred travel dates, interests (culture, hiking, photography, etc.), and any special requests..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-secondary btn-block">
+                            <i class="fas fa-paper-plane"></i> Request Custom Quote
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>AvianUnity Tours & Treks </h3>
+                    <div class="footer-about">
+                        <p>Bhutan's premier complete travel service provider offering comprehensive solutions including specialized tour packages, flight bookings, vehicle hire, and expert guiding services across all regions of Bhutan.</p>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#themes"><i class="fas fa-chevron-right"></i> Specialized Tour Themes</a></li>
+                        <li><a href="#why-us"><i class="fas fa-chevron-right"></i> Flight Bookings</a></li>
+                        <li><a href="#why-us"><i class="fas fa-chevron-right"></i> Vehicle Hire & Transport</a></li>
+                        <li><a href="#why-us"><i class="fas fa-chevron-right"></i> Accommodation Booking</a></li>
+                        <li><a href="#why-us"><i class="fas fa-chevron-right"></i> Guide Services</a></li>
+                        <li><a href="#destinations"><i class="fas fa-chevron-right"></i> Destination Guides</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <p>Thimphu, Bhutan</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <p>+975-77695908 (General)</p>
+                                <p>+975-12345678 (Flight Bookings)</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <p>info@drukojang.com</p>
+                                <p>bookings@drukojang.com</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Tour Themes</h3>
+                    <ul class="footer-links">
+                        <li><a href="#themes"><i class="fas fa-chevron-right"></i> Cultural Tours</a></li>
+                        <li><a href="#themes"><i class="fas fa-chevron-right"></i> Hiking & Trekking</a></li>
+                        <li><a href="#themes"><i class="fas fa-chevron-right"></i> Photography Tours</a></li>
+                        <li><a href="#themes"><i class="fas fa-chevron-right"></i> Nature & Wildlife</a></li>
+                        <li><a href="#themes"><i class="fas fa-chevron-right"></i> Birding Tours</a></li>
+                        <li><a href="#themes"><i class="fas fa-chevron-right"></i> Historical Journeys</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Druk Ojang Tours & Treks. All rights reserved. | Complete Bhutan Travel Services</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu functionality
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Destinations data
+        const destinations = [
+            // Western Bhutan
+            { id: 1, name: "Paro Valley", region: "west", location: "Paro, Western Bhutan", 
+              desc: "Home to Tiger's Nest Monastery, Paro International Airport, and National Museum.",
+              image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            { id: 2, name: "Thimphu Capital", region: "west", location: "Thimphu, Western Bhutan", 
+              desc: "Bhutan's capital city with Tashichhoe Dzong, Buddha Dordenma, and vibrant markets.",
+              image: "https://images.unsplash.com/photo-1564574662336-88c9f5a6c8d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            { id: 3, name: "Punakha Dzong", region: "west", location: "Punakha, Western Bhutan", 
+              desc: "Majestic fortress at the confluence of Pho and Mo rivers, former capital of Bhutan.",
+              image: "https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            { id: 4, name: "Haa Valley", region: "west", location: "Haa, Western Bhutan", 
+              desc: "Serene valley with ancient temples, traditional villages, and pristine landscapes.",
+              image: "https://images.unsplash.com/photo-1593693397695-36243b84f70b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            // Central Bhutan
+            { id: 5, name: "Bumthang Valley", region: "central", location: "Bumthang, Central Bhutan", 
+              desc: "Spiritual heartland with ancient temples, sacred sites, and beautiful valleys.",
+              image: "https://images.unsplash.com/photo-1581456499906-4e8e2e1a8fd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            { id: 6, name: "Phobjikha Valley", region: "central", location: "Wangdue Phodrang", 
+              desc: "Glacial valley and winter home of endangered black-necked cranes.",
+              image: "https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            { id: 7, name: "Trongsa Dzong", region: "central", location: "Trongsa, Central Bhutan", 
+              desc: "Largest dzong in Bhutan with strategic location and historical significance.",
+              image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            // Eastern Bhutan
+            { id: 8, name: "Mongar Region", region: "east", location: "Mongar, Eastern Bhutan", 
+              desc: "Eastern gateway with dramatic landscapes, weaving centers, and traditional culture.",
+              image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            { id: 9, name: "Trashigang", region: "east", location: "Trashigang, Eastern Bhutan", 
+              desc: "Largest population center in eastern Bhutan with important dzong and markets.",
+              image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            // Southern Bhutan
+            { id: 10, name: "Royal Manas Park", region: "south", location: "Southern Bhutan", 
+              desc: "Bhutan's oldest national park with rich biodiversity and wildlife sanctuary.",
+              image: "https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            { id: 11, name: "Gelephu", region: "south", location: "Gelephu, Southern Bhutan", 
+              desc: "Southern border town with subtropical climate and gateway to India.",
+              image: "https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            
+            { id: 12, name: "Zhemgang", region: "south", location: "Zhemgang, Southern Bhutan", 
+              desc: "Biodiversity hotspot with rare wildlife and pristine natural environment.",
+              image: "https://images.unsplash.com/photo-1581456499906-4e8e2e1a8fd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+        ];
+        
+        // Initialize destinations
+        const destinationsGrid = document.getElementById('destinationsGrid');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        
+        function renderDestinations(region = 'all') {
+            destinationsGrid.innerHTML = '';
+            
+            const filteredDestinations = region === 'all' 
+                ? destinations 
+                : destinations.filter(dest => dest.region === region);
+            
+            filteredDestinations.forEach(destination => {
+                const card = document.createElement('div');
+                card.className = 'destination-card';
+                card.innerHTML = `
+                    <div class="destination-img">
+                        <img src="${destination.image}" alt="${destination.name}">
+                        <div class="destination-overlay">
+                            <h4>${destination.name}</h4>
+                            <p>${destination.location}</p>
+                        </div>
+                    </div>
+                    <div class="destination-content">
+                        <h3 class="destination-name">${destination.name}</h3>
+                        <div class="destination-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${destination.location}</span>
+                        </div>
+                        <p class="destination-desc">${destination.desc}</p>
+                        <a href="#contact" class="btn btn-outline">
+                            <i class="fas fa-calendar-alt"></i> Plan Visit
+                        </a>
+                    </div>
+                `;
+                
+                destinationsGrid.appendChild(card);
+            });
+        }
+        
+        // Initial render
+        renderDestinations();
+        
+        // Tab functionality
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active tab
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Filter destinations
+                const region = button.getAttribute('data-region');
+                renderDestinations(region);
+            });
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const travelers = document.getElementById('travelers').value;
+            const services = document.getElementById('services').value;
+            
+            // Show success message
+            alert(`Thank you for your inquiry, ${name}!\n\nWe'll contact you at ${email} or ${phone} within 24 hours with a custom quote for ${travelers} travelers.\n\nServices requested: ${services}\n\nWe look forward to helping you plan your Bhutan adventure!`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add fade-in animation to cards on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.theme-card, .service-card, .destination-card, .package-card').forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
